@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="top-secret-icon-cartoon-style-vector(1).jpg" type="image/jpg">
+  <title>Akhil's Playhouse</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f0f0;
+      text-align: center;
+      padding: 50px;
+      margin: 0;
+      overflow: hidden;
+      transition: background-color 1s ease;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input {
+      padding: 8px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #output {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    /* SECRET ROOM STYLES */
+    #secretRoom {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #0a0a0a, #000);
+      color: #00ffcc;
+      overflow: hidden;
+      z-index: 999;
+      padding: 20px;
+      text-align: left;
+      font-family: monospace;
+    }
+
+    #terminal {
+      width: 90%;
+      height: 70vh;
+      background: rgba(0, 0, 0, 0.8);
+      border: 2px solid #00ffcc;
+      padding: 10px;
+      overflow-y: auto;
+      margin: 20px auto;
+      font-size: 16px;
+    }
+
+    #secretInput {
+      width: 80%;
+      background: black;
+      border: 1px solid #00ffcc;
+      color: #00ffcc;
+      padding: 10px;
+      font-family: monospace;
+    }
+
+    .floating {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: float 10s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      to { transform: translateY(0); }
+    }
+
+    .exitBtn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: red;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .exitBtn:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to My Interactive Website</h1>
+  <p>Type your name and press <b>Enter</b> or click a button!</p>
+
+  <input type="text" id="nameInput" placeholder="Enter your name" />
+  <br />
+  <button id="greetBtn">Greet Me</button>
+  <button id="colorBtn">Change Background Color</button>
+  <button id="timeBtn">Show Current Time</button>
+
+  <p id="output"></p>
+
+  <!-- Secret Room -->
+  <div id="secretRoom">
+    <button class="exitBtn" id="exitSecret">Exit</button>
+    <h2>Welcome to the Secret Room</h2>
+    <div id="terminal"></div>
+    <input type="text" id="secretInput" placeholder="Enter a command..." />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
